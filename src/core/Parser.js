@@ -168,6 +168,7 @@ export class Parser {
 
     const stock = rawShow['通常予約前残数'];
     const stockPeople = rawShow['通常予約前人数分'];
+    const remainingPeople = Number.isInteger(stockPeople) ? stockPeople : stock;
     const stockLabel = Number.isInteger(stock) && stock >= 0
       ? `残 ${stock}${Number.isInteger(stockPeople) ? `（${stockPeople}人分）` : ''}`
       : '';
@@ -195,6 +196,7 @@ export class Parser {
       detailsUrl,
       stockLabel,
       snapshotSoldOut: stock === 0,
+      snapshotLowStock: Number.isInteger(remainingPeople) && remainingPeople >= 1 && remainingPeople <= 3,
       visualUrl,
       visualThumbnail,
       isSoldOut,

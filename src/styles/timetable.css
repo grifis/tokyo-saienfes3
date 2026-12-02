@@ -1129,3 +1129,39 @@
 .show-card.is-selected .card-stock {
   color: #fff;
 }
+
+.stock-snapshot-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline: 0.2rem;
+}
+
+.stock-snapshot-legend > span {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid;
+  border-radius: 0.35rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.stock-legend-low,
+.show-card.has-low-stock:not(.is-selected, .is-conflict, .is-sold-out) {
+  background: #fff0c9;
+  border-color: #b56716;
+}
+
+.stock-legend-low,
+.show-card.has-low-stock:not(.is-selected, .is-conflict) .card-stock {
+  color: #7b3f09;
+}
+
+.stock-legend-zero,
+.show-card.has-zero-stock:not(.is-selected, .is-conflict, .is-sold-out) {
+  background: #e8f1ff;
+  border-color: #5278ae;
+}
+
+.stock-legend-zero {
+  color: #264f94;
+}

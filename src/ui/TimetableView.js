@@ -253,7 +253,10 @@ export class TimetableView {
         const noiseLayer = isCardNoise ? '<div class="mystic-shimmer"></div>' : '';
         const lockBadge = isCardLock && !isCardNoise ? `<span class="card-lock-badge">${LOCK_SVG}</span>` : '';
         const soldOutStamp = show.isSoldOut ? '<span class="sold-out-stamp">SOLD OUT</span>' : '';
-        const stock = !isCardNoise && !isCardLock && show.stockLabel
+        const showStock = !isCardNoise && !isCardLock && show.stockLabel;
+        const stockClass = !showStock ? '' : show.snapshotSoldOut ? 'has-zero-stock'
+          : show.snapshotLowStock ? 'has-low-stock' : '';
+        const stock = showStock
           ? `<span class="card-stock ${show.snapshotSoldOut ? 'is-zero' : ''}" aria-label="通常予約前 ${Parser.escapeHtml(show.stockLabel)}">${Parser.escapeHtml(show.stockLabel)}</span>`
           : '';
         const extraBottomStyle = phaseHeight > 0 ? ` padding-bottom:${phaseHeight + 2}px;` : '';
@@ -264,7 +267,7 @@ export class TimetableView {
             data-show-id="${Parser.escapeHtml(show.id)}"
             data-group-key="${Parser.escapeHtml(groupKey)}"
             data-encrypted="${Parser.escapeHtml(showLockRaw)}"
-            class="show-card ${isSel ? 'is-selected' : ''} ${isConf ? 'is-conflict' : ''} ${soldOutClass} ${isCardLock ? 'card-locked-state card-locked-action' : ''}"
+            class="show-card ${isSel ? 'is-selected' : ''} ${isConf ? 'is-conflict' : ''} ${soldOutClass} ${stockClass} ${isCardLock ? 'card-locked-state card-locked-action' : ''}"
             style="top:${topPx}px; height:${heightPx}px;${extraBottomStyle}"
             ${isCardNoise ? 'disabled' : ''}>
             <span class="card-fill" aria-hidden="true"></span>
