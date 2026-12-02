@@ -204,6 +204,13 @@ export class SpecPopup {
       if (show.detailsUrl) link.href = show.detailsUrl;
       else link.removeAttribute('href');
     }
+    const booking = this._el('pop-booking-link');
+    booking.hidden = !/^https:\/\/tiget\.net\/events\//.test(show.reserveUrl);
+    if (!booking.hidden) booking.href = show.reserveUrl;
+    else booking.removeAttribute('href');
+    const stock = this._el('pop-stock-label');
+    stock.hidden = !show.stockLabel;
+    stock.textContent = show.stockLabel ? `通常予約前の公表値  ${show.stockLabel}` : '';
     return true;
   }
 

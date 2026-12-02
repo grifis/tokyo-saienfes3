@@ -73,6 +73,10 @@
         <a href="https://sites.google.com/view/t-saien3/公演詳細" target="_blank" rel="noopener">公演詳細</a>
         <a href="https://escape.id/t-saienfes-org/e-3-1212-13/" target="_blank" rel="noopener">チケット・予約案内</a>
       </nav>
+      <p id="stock-snapshot-notice" class="stock-snapshot-notice" hidden>
+        枠の残数は通常予約前の公表値です。現在の受付状況は公演ごとのTIGETで確認できます。
+        <a id="stock-snapshot-link" target="_blank" rel="noopener noreferrer">公式残数表</a>
+      </p>
       <div id="status-area" class="status-banner">
         <p id="loading-msg" class="loading-pill">データを読み込んでいます...</p>
         <div id="error-msg" class="error-panel hidden"></div>
@@ -144,7 +148,11 @@
         <div id="pop-tags" class="ring-tags"></div>
         <div id="pop-details" class="ring-details" hidden>
           <strong id="pop-title"></strong>
-          <a id="pop-official-link" target="_blank" rel="noopener noreferrer">公式の公演紹介を見る</a>
+          <div class="ring-detail-links">
+            <a id="pop-official-link" target="_blank" rel="noopener noreferrer">公式の公演紹介を見る</a>
+            <a id="pop-booking-link" target="_blank" rel="noopener noreferrer" hidden>TIGETで受付状況を確認</a>
+          </div>
+          <p id="pop-stock-label" hidden></p>
         </div>
       </div>
     </div>

@@ -383,6 +383,9 @@ function applyLoadedData(rawData) {
   state.config = config;
   state.allShows = shows;
   venueOverview.setContext(config, shows);
+  const stockNotice = document.getElementById('stock-snapshot-notice');
+  stockNotice.hidden = !config.stockSnapshotUrl;
+  if (config.stockSnapshotUrl) document.getElementById('stock-snapshot-link').href = config.stockSnapshotUrl;
   loadVenueMap(config.venueMapUrl, shows);
   state.showsMap = new Map(shows.map(s => [s.id, s]));
   state.eventStorageId = EVENT_KEY !== 'default'

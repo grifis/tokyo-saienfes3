@@ -1849,3 +1849,19 @@ details.exclude-accordion[open] > summary::before {
   border-radius: var(--radius-xs);
   font-weight: 800;
 }
+
+.ring-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.4rem;
+}
+
+.ring-detail-links a[hidden] {
+  display: none;
+}
+
+#pop-stock-label {
+  margin: 0.35rem 0 0;
+  text-shadow: var(--ring-text-shadow);
+}

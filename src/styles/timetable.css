@@ -1100,3 +1100,32 @@
 
 .untimed-action::after { content: "＋追加"; }
 .untimed-list button[aria-pressed="true"] .untimed-action::after { content: "✓ 追加済み"; }
+
+.stock-snapshot-notice {
+  max-width: 52rem;
+  margin: 0.35rem auto 0.6rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--fes-muted);
+}
+
+.stock-snapshot-notice a {
+  color: var(--fes-main);
+  text-decoration: underline;
+}
+
+.card-stock {
+  font-size: 10.5px;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: #a52626;
+  font-weight: 800;
+}
+
+.card-stock.is-zero {
+  color: #264f94;
+}
+
+.show-card.is-selected .card-stock {
+  color: #fff;
+}

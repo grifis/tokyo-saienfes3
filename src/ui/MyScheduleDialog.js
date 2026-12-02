@@ -352,7 +352,7 @@ export class MyScheduleDialog {
     if (hasLock || !rawUrl) {
       return '';
     }
-    return `<a href="${Parser.escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer" class="tl-reserve-btn">予約ページ</a>`;
+    return `<a href="${Parser.escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer" class="tl-reserve-btn">${/^https:\/\/tiget\.net\/events\//.test(rawUrl) ? 'TIGETで確認' : '予約ページ'}</a>`;
   }
 
   render() {
@@ -478,7 +478,7 @@ export class MyScheduleDialog {
         : `${show.startTime} - ${show.endTime || Parser.minutesToTime(show.endMinutes)}`;
       const roomLabel = show.room && show.room !== '-' ? show.room : '会場未設定';
       const durationLabel = show.displayDuration || (show.isUnscheduled ? '' : `${show.durationMin || 30}分`);
-      const meta = [show.groupName || '出展団体', show.isUnscheduled && show.reserveType, durationLabel && `所要 ${durationLabel}`]
+      const meta = [show.groupName || '出展団体', show.isUnscheduled && show.reserveType, durationLabel && `所要 ${durationLabel}`, show.stockLabel && `通常予約前 ${show.stockLabel}`]
         .filter(Boolean).join(' / ');
       const reserveHtml = this._resolveReserveActionHtml(show, showKeyMap);
       const title = Parser.escapeHtml(show.title);

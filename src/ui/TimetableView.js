@@ -149,7 +149,7 @@ export class TimetableView {
       return '<span class="reserve-link-btn is-locked">LOCKED</span>';
     }
     if (reserveUrl) {
-      return `<a href="${Parser.escapeHtml(reserveUrl)}" target="_blank" rel="noopener noreferrer" class="reserve-link-btn">予約ページ</a>`;
+      return `<a href="${Parser.escapeHtml(reserveUrl)}" target="_blank" rel="noopener noreferrer" class="reserve-link-btn">${/^https:\/\/tiget\.net\/events\//.test(reserveUrl) ? 'TIGETで確認' : '予約ページ'}</a>`;
     }
     return '<span class="reserve-link-btn is-spacer" aria-hidden="true">-</span>';
   }
@@ -253,6 +253,9 @@ export class TimetableView {
         const noiseLayer = isCardNoise ? '<div class="mystic-shimmer"></div>' : '';
         const lockBadge = isCardLock && !isCardNoise ? `<span class="card-lock-badge">${LOCK_SVG}</span>` : '';
         const soldOutStamp = show.isSoldOut ? '<span class="sold-out-stamp">SOLD OUT</span>' : '';
+        const stock = !isCardNoise && !isCardLock && show.stockLabel
+          ? `<span class="card-stock ${show.snapshotSoldOut ? 'is-zero' : ''}" aria-label="通常予約前 ${Parser.escapeHtml(show.stockLabel)}">${Parser.escapeHtml(show.stockLabel)}</span>`
+          : '';
         const extraBottomStyle = phaseHeight > 0 ? ` padding-bottom:${phaseHeight + 2}px;` : '';
 
         return `
@@ -269,6 +272,7 @@ export class TimetableView {
             ${lockBadge}
             <span class="selected-check-badge">${CHECK_SVG}</span>
             <div class="card-time ${isCardNoise ? 'mystic-text' : ''}">${timeLabel}</div>
+            ${stock}
             ${soldOutStamp}
             ${phaseHtml}
           </button>

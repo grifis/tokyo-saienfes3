@@ -166,6 +166,11 @@ export class Parser {
     const isSoldOut = this.parseSoldOut(rawShow['完売設定'] || rawShow['完売表示']);
     const tags = this.parseTags(rawShow['内容目安'] || rawShow['内容目安(雰囲気)']);
 
+    const stock = rawShow['通常予約前残数'];
+    const stockPeople = rawShow['通常予約前人数分'];
+    const stockLabel = Number.isInteger(stock) && stock >= 0
+      ? `残 ${stock}${Number.isInteger(stockPeople) ? `（${stockPeople}人分）` : ''}`
+      : '';
     const rawDetailsUrl = String(rawShow['公演詳細URL'] || '').trim();
     const detailsUrl = /^https:\/\//i.test(rawDetailsUrl) ? rawDetailsUrl : '';
     const visualSrc = rawShow['公演ビジュアルURL'] || rawShow['ビジュアルURL'];
@@ -188,6 +193,8 @@ export class Parser {
       capacity: rawShow['定員'] || '-',
       reserveUrl: rawShow['予約URL'] || '',
       detailsUrl,
+      stockLabel,
+      snapshotSoldOut: stock === 0,
       visualUrl,
       visualThumbnail,
       isSoldOut,
@@ -249,6 +256,7 @@ export class Parser {
       allowZeroMinTransfer: String(rawConfig['0分移動可否'] || '').trim() === '0分移動OK',
       // 会場マップ（venue_map.json）の URL。空欄なら移動ルート機能は出さない
       venueMapUrl: String(rawConfig['会場マップURL'] || '').trim(),
+      stockSnapshotUrl: String(rawConfig['通常予約前残数URL'] || '').trim(),
       showRoomTransferNotes: rawConfig['会場移動の目安'] === 'ON',
       allowSoldOutSelect: String(rawConfig['完売公演の選択可否'] || '').trim() === '選択OK',
       isMaintenance: String(rawConfig['非公開モード'] || '').trim() === '非公開モードON',
