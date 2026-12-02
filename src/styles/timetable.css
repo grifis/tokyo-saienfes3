@@ -1123,7 +1123,7 @@
 }
 
 .card-stock.is-zero {
-  color: #264f94;
+  color: #4b5563;
 }
 
 .show-card.is-selected .card-stock {
@@ -1158,10 +1158,10 @@
 
 .stock-legend-zero,
 .show-card.has-zero-stock:not(.is-selected, .is-conflict, .is-sold-out) {
-  background: #e8f1ff;
-  border-color: #5278ae;
+  background: #e5e7eb;
+  border-color: #6b7280;
 }
 
 .stock-legend-zero {
-  color: #264f94;
+  color: #4b5563;
 }
